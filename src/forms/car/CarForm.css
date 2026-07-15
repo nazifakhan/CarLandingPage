@@ -1,0 +1,131 @@
+.cars-form-container {
+  background-color: #0a0a0a;
+  color: #d4af37;
+  padding: 20px;
+  border-radius: 10px;
+  margin-left: 300px;
+}
+
+.cars-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cars-form input,
+.cars-form textarea,
+.cars-form select {
+  padding: 10px;
+  border: 1px solid #d4af37;
+  border-radius: 5px;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.featured-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submit-btn {
+  background-color: #d4af37;
+  color: #000;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Table styling */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.cars-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.cars-table th,
+.cars-table td {
+  border: 1px solid #d4af37;
+  padding: 10px;
+  text-align: center;
+}
+
+.actions-col {
+  width: 150px;
+}
+
+.delete-btn,
+.edit-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background-color: #d4af37;
+  color: #000;
+}
+
+.delete-btn {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cars-form-container {
+    padding: 15px;
+    margin-left: 0;
+    margin-top: 50px;
+    margin-left: 250px;
+  }
+
+  .cars-table th,
+  .cars-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .delete-btn,
+  .edit-btn {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cars-form-container {
+    padding: 10px;
+    margin-left: 0;
+    margin-top: 80px;
+  }
+
+  .cars-form input,
+  .cars-form textarea,
+  .cars-form select {
+    font-size: 0.9rem;
+  }
+
+  .submit-btn {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .cars-table {
+    font-size: 0.8rem;
+  }
+
+  .delete-btn,
+  .edit-btn {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+  }
+}

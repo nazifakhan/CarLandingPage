@@ -1,0 +1,133 @@
+.contact-form-container {
+  background-color: #0a0a0a;
+  color: #d4af37;
+  padding: 20px;
+  border-radius: 10px;
+  margin-left: 300px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 1px solid #d4af37;
+  border-radius: 5px;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.contact-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background-color: #d4af37;
+  color: #000;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Table styling */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.contact-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.contact-table th,
+.contact-table td {
+  border: 1px solid #d4af37;
+  padding: 10px;
+  text-align: center;
+}
+
+.actions-col {
+  width: 150px;
+}
+
+.delete-btn,
+.edit-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  margin: 0 5px;
+  cursor: pointer;
+  margin-top: 0.2rem;
+}
+
+.edit-btn {
+  background-color: #d4af37;
+  color: #000;
+}
+
+.delete-btn {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+/* Table wrapper ensures horizontal scroll if table is wider than screen */
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contact-form-container {
+    padding: 15px;
+    margin-left: 250px;
+    padding: 2px;
+   
+  }
+
+  .contact-table th,
+  .contact-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+   
+  }
+
+  .delete-btn,
+  .edit-btn {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form-container {
+    padding: 10px;
+    margin-left: 0;
+    margin-top: 80px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 0.9rem;
+  }
+
+  .submit-btn {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .contact-table {
+    font-size: 0.8rem;
+  }
+
+  .delete-btn,
+  .edit-btn {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+  }
+}
