@@ -6,9 +6,16 @@ export default function DashboardHome() {
   const [totalCars, setTotalCars] = useState(0);
   const [totalCategories, setTotalCategories] = useState(0);
   const [featuredCars, setFeaturedCars] = useState(0);
+  const [adminName, setAdminName] = useState("");
 
   useEffect(() => {
+    // Get admin username from localStorage
+    const storedName = localStorage.getItem("adminUsername");
+    if (storedName) {
+      setAdminName(storedName);
+    }
     // Fetch cars
+
     axios.get("http://localhost:5000/api/cars")
       .then(res => {
         setTotalCars(res.data.length);
@@ -24,7 +31,9 @@ export default function DashboardHome() {
 
   return (
     <>
-      <h1 className="dashboard-title">Welcome to Admin Dashboard</h1>
+      <h1 className="dashboard-title"> 
+         Welcome {adminName ? adminName : "Admin"} to Admin Dashboard
+         </h1>
       <div className="stats-grid">
         <div className="stats-card">Total Cars: {totalCars}</div>
         <div className="stats-card">Categories: {totalCategories}</div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   FaCar,
   FaList,
@@ -8,13 +8,20 @@ import {
   FaEnvelope,
   FaSignOutAlt,
   FaTachometerAlt,
-
   FaTimes,
 } from "react-icons/fa";
 import "./Sidebar.css";
 
 export default function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Clear login state
+    localStorage.removeItem("isAdminLoggedIn");
+    // Redirect to login page
+    navigate("/login");
+  };
 
   return (
     <div className={`sidebar-container ${mobileOpen ? "mobile-open" : ""}`}>
@@ -67,7 +74,7 @@ export default function Sidebar() {
       </nav>
 
       <div className="logout-section">
-        <button className="logout-btn">
+        <button className="logout-btn" onClick={handleLogout}>
           <FaSignOutAlt className="icon" /> Logout
         </button>
       </div>
