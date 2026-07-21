@@ -9,70 +9,104 @@ import CarsForm from "./forms/car/CarForm";
 import AdminLogin from "./pages/AdminLogin";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Frontend components
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Banner from "./components/Banner";
+import FeaturedCars from "./components/FeaturedCars";
+import Collection from "./components/Collection";
+import CarDetails from "./components/CarDetails";
+import Heritage from "./components/Heritage";
+import Contact from "./components/Contact";
+
 function App() {
   const location = useLocation();
 
-  // Hide sidebar on login page
-  const hideSidebar = location.pathname === "/" || location.pathname === "/login";
+  // Check if current route is admin-related
+  const isAdminRoute =
+    location.pathname.startsWith("/admin") ||
+    location.pathname === "/login" ||
+    location.pathname === "/dashboard";
 
   return (
     <div>
-      {!hideSidebar && <Sidebar />}
-      <Routes>
-        {/* Public route */}
-        <Route path="/" element={<AdminLogin />} />
-        <Route path="/login" element={<AdminLogin />} />
+    {isAdminRoute ? (
+  <>
+    {/* Admin Sidebar (hide only on login) */}
+    {location.pathname !== "/login" && <Sidebar />}
 
-        {/* Protected routes */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <DashboardHome />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/categories"
-          element={
-            <ProtectedRoute>
-              <CategoryForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/banners"
-          element={
-            <ProtectedRoute>
-              <BannerForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/info"
-          element={
-            <ProtectedRoute>
-              <InfoForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/contact"
-          element={
-            <ProtectedRoute>
-              <ContactForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/cars"
-          element={
-            <ProtectedRoute>
-              <CarsForm />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+    <Routes>
+      <Route path="/login" element={<AdminLogin />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <DashboardHome />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/categories"
+        element={
+          <ProtectedRoute>
+            <CategoryForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/banners"
+        element={
+          <ProtectedRoute>
+            <BannerForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/info"
+        element={
+          <ProtectedRoute>
+            <InfoForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/contact"
+        element={
+          <ProtectedRoute>
+            <ContactForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/cars"
+        element={
+          <ProtectedRoute>
+            <CarsForm />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
+  </>
+) : (
+        <>
+          {/* Frontend site */}
+          <Navbar />
+          <Routes>
+            <Route path="/" element={
+              <>
+              <Banner />
+              <FeaturedCars />
+              </>
+            } />
+            <Route path="/collection" element={<Collection/>} />
+            <Route path="/heritage" element={<Heritage />} />
+            <Route path="/contact" element={<Contact/>} />
+              <Route path="/cars/:id" element={<CarDetails />} />
+          </Routes>
+          <Footer />
+        </>
+      )}
     </div>
   );
 }

@@ -1,0 +1,75 @@
+.heritage-heading {
+  text-align: center;
+  font-size: 1.6rem;
+  color: goldenrod;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* Body layout: image + content side by side */
+.heritage-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.heritage-body img {
+  width: 40%;
+  height: auto;
+  object-fit: contain;
+  border-right: 2px solid goldenrod;
+}
+
+.heritage-content {
+  width: 55%;
+  text-align: left;
+}
+
+/* Alternate layout for even cards */
+.heritage-card:nth-child(even) .heritage-body {
+  flex-direction: row-reverse;
+}
+
+.heritage-card:nth-child(even) .heritage-body img {
+  border-right: none;
+  border-left: 2px solid goldenrod;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .heritage-body {
+    flex-direction: column;   /* stack vertically */
+    align-items: center;
+    text-align: center;
+  }
+  .heritage-body img {
+    width: 80%;              /* shrink image width */
+    border: none;
+    margin-bottom: 1rem;
+  }
+  .heritage-content {
+    width: 90%;              /* content fills most of the width */
+    text-align: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .heritage-heading {
+    font-size: 1.2rem;
+  }
+  .heritage-body img {
+    width: 100%;             /* full width image */
+    margin-bottom: 1rem;
+  }
+  .heritage-content {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .heritage-content p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}

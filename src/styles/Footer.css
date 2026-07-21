@@ -1,0 +1,104 @@
+.footer {
+  background: #111;
+  color: #ccc;
+  padding: 1.2rem;
+ 
+  bottom: 0;
+  width: 100%;
+}
+
+
+/* Top section with logo + tagline */
+.footer-top {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: normal; /* keep normal font weight */
+  color: white;
+  margin-bottom: 0.3rem;
+}
+
+.lux {
+  color: goldenrod;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: #aaa;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Middle section with three columns */
+.footer-links {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+.footer-section h3 {
+  color: goldenrod;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: gray;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: goldenrod;
+}
+
+/* Bottom copyright */
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* Tablet & Mobile Friendly */
+@media (max-width: 1024px) {
+  .footer-links {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-section {
+    text-align: center;
+  }
+}

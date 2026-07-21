@@ -58,31 +58,8 @@ export default function ContactForm() {
 
   return (
     <div className="contact-form-container">
-      <h2>{editId ? "Edit Contact" : "Add Contact"}</h2>
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <textarea
-          placeholder="Message"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-        />
-        <button type="submit" className="submit-btn">
-          {editId ? "Update Contact" : "Add Contact"}
-        </button>
-      </form>
-
       <div className="table-wrapper">
+        <h1>Contact form details....</h1>
         <table className="contact-table">
           <thead>
             <tr>

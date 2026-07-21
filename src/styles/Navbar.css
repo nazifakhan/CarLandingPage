@@ -1,0 +1,115 @@
+/* Base Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 0.8rem 1.5rem;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+ 
+  color: white;
+}
+
+.lux {
+  color: goldenrod;
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: gray;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: goldenrod;
+}
+
+/* Search Bar */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-container input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid gray;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-container input::placeholder {
+  color: gray;
+}
+
+.search-container input:hover {
+  border-color: goldenrod;
+}
+
+.search-btn {
+  background: transparent;
+  border: 1px solid gray;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  color: gray;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn:hover {
+  border-color: goldenrod;
+  color: goldenrod;
+}
+
+/* Hamburger Icon */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  color: gray;
+  cursor: pointer;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: -300px; /* hidden above */
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #111;
+    text-align: center;
+    padding: 1rem 0;
+    transition: top 0.4s ease;
+  }
+
+  .nav-links.open {
+    top: 60px; /* slides down below navbar */
+  }
+
+  .search-container {
+    display: none; /* hide search bar on mobile for simplicity */
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
