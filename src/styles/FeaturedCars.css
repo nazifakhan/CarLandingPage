@@ -5,6 +5,12 @@
   padding: 1rem;
 }
 
+.car-card h3 {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: goldenrod;   /* make visible */
+  text-align: center;
+}
 .featured-section {
   margin-bottom: 2rem;
 }
@@ -58,6 +64,19 @@
   color: goldenrod;
   font-weight: normal;
 }
+/* Golden star badge */
+.star-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: goldenrod;
+  color: #111;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 4px 6px;
+  border-radius: 40%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
 
 /* Tablet */
 @media (max-width: 1024px) {
@@ -88,5 +107,9 @@
   }
   .car-track {
     animation: scrollCars 10s linear infinite; /* even slower on mobile */
+  }
+   .star-badge {
+    font-size: 0.7rem;
+    padding: 3px 5px;
   }
 }

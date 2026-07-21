@@ -9,6 +9,8 @@ import {
   FaSignOutAlt,
   FaTachometerAlt,
   FaTimes,
+  FaSortNumericUp,   // new icon for counters
+  FaPhoneAlt,
 } from "react-icons/fa";
 import "./Sidebar.css";
 
@@ -17,9 +19,7 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    // Clear login state
     localStorage.removeItem("isAdminLoggedIn");
-    // Redirect to login page
     navigate("/login");
   };
 
@@ -68,6 +68,16 @@ export default function Sidebar() {
           <li>
             <Link to="/admin/contact" onClick={() => setMobileOpen(false)}>
               <FaEnvelope className="icon" /> Contact Forms
+            </Link>
+          </li>
+          <li>
+            <Link to="/admin/counters" onClick={() => setMobileOpen(false)}>
+              <FaSortNumericUp className="icon" /> Counters
+            </Link>
+          </li>
+                    <li>
+            <Link to="/admin/reachus" onClick={() => setMobileOpen(false)}>
+              <FaPhoneAlt className="icon" /> Contact Details
             </Link>
           </li>
         </ul>

@@ -18,6 +18,10 @@ import Collection from "./components/Collection";
 import CarDetails from "./components/CarDetails";
 import Heritage from "./components/Heritage";
 import Contact from "./components/Contact";
+import CounterForm from "./forms/counter/CounterForm";
+import Counter from "./components/Counter";
+import ReachUsForm from "./forms/reachus/ReachUsForm";
+import ReachUs from "./components/ReachUs";
 
 function App() {
   const location = useLocation();
@@ -78,11 +82,29 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+     
       <Route
         path="/admin/cars"
         element={
           <ProtectedRoute>
             <CarsForm />
+          </ProtectedRoute>
+        }
+      />
+        <Route
+        path="/admin/counters"
+        element={
+          <ProtectedRoute>
+            <CounterForm />
+          </ProtectedRoute>
+        }
+      />
+        <Route
+        path="/admin/reachus"
+        element={
+          <ProtectedRoute>
+            <ReachUsForm />
           </ProtectedRoute>
         }
       />
@@ -97,11 +119,13 @@ function App() {
               <>
               <Banner />
               <FeaturedCars />
+              <Counter />
+              <ReachUs />
               </>
             } />
             <Route path="/collection" element={<Collection/>} />
             <Route path="/heritage" element={<Heritage />} />
-            <Route path="/contact" element={<Contact/>} />
+            <Route path="/contactus" element={<Contact/>} />
               <Route path="/cars/:id" element={<CarDetails />} />
           </Routes>
           <Footer />

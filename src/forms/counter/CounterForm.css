@@ -1,0 +1,88 @@
+.counter-form {
+  background: #111;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 700px;
+  margin: 2rem auto;
+  color: #fff;
+}
+
+.form-title {
+  text-align: center;
+  color: goldenrod;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.form-group input {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.action-btn {
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save {
+  background: goldenrod;
+  color: #111;
+}
+
+.update {
+  background: #4caf50;
+  color: #fff;
+}
+
+.delete {
+  background: #e53935;
+  color: #fff;
+}
+
+.add-btn {
+  background: goldenrod;
+  color: #111;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  display: block;
+  margin: 1rem auto;
+}
+
+@media (max-width: 768px) {
+  .counter-form {
+    margin-left: 15rem; /* adjust to sidebar width */
+    margin-right: 1rem;
+  }
+  .form-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+
+
+
+
+/* Mobile (full width, no overlap) */
+@media (max-width:480px) {
+  .counter-form {
+    width: 90%;
+    padding: 1.5rem;
+    margin: 8rem auto 2rem auto; /* center horizontally */
+  }
+}

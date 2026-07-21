@@ -1,0 +1,94 @@
+.reachus-form {
+  background: #000000;
+  border: 1px solid goldenrod;
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 1rem;
+  max-width: 700px;
+  color: #fff;
+  margin-left: 20rem;
+  margin-top: 10rem;
+}
+
+.form-title {
+  text-align: center;
+  color: goldenrod;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-group input {
+  flex: 1 1 200px;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: black;
+  color: white;
+  border: 1px solid goldenrod;
+}
+
+.save-btn,
+.update-btn {
+  background: goldenrod;
+  color: #111;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-btn:hover,
+.update-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .reachus-form {
+    padding: 1.5rem;
+  }
+  .form-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 side by side */
+    gap: 1rem;
+  }
+  .form-group input {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .reachus-form {
+    width: 80%;
+    margin: 1rem auto;
+    padding: 1.2rem;
+    margin-left: 3rem;
+    margin-top: 10rem;
+  }
+  .form-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 layout */
+    gap: 0.5rem;
+  }
+  .form-group input {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .save-btn,
+  .update-btn {
+    grid-column: span 2; /* button spans full row */
+    width: 100%;
+  }
+}

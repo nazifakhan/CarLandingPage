@@ -1,0 +1,56 @@
+.reachus-section {
+  background: #000000;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  margin-top: 1.9rem;
+  margin-bottom: 1.9rem;
+
+}
+
+.reachus-title {
+  color: goldenrod;
+  margin-bottom: 1.5rem;
+}
+
+.reachus-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.reachus-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: goldenrod;
+  color: #111;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: normal;
+  transition: background 0.3s ease;
+}
+
+.reachus-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+.phone { background: #4caf50; color: #fff; }
+.whatsapp { background: #25d366; color: #fff; }
+.message { background: goldenrod; color: #111; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .reachus-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .reachus-btn {
+    width: 80%;
+    justify-content: center;
+  }
+}

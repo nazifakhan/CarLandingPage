@@ -23,7 +23,7 @@ export default function FeaturedCars() {
 
   return (
     <div className="featured-section">
-      <h2 className="h2">Featured Masterpeices</h2>
+      <h2 className="h2">Featured Masterpieces</h2>
       <div className="featured-cars">
         <div className="car-track">
           {cars.map((car, index) => (
@@ -32,7 +32,10 @@ export default function FeaturedCars() {
               className="car-card"
               onClick={() => handleClick(car._id)}
             >
-              <img src={car.car_image} alt={car.car_name} />
+              <div className="image-wrapper">
+                <img src={car.car_image} alt={car.car_name} />
+                <span className="star-badge">★</span>
+              </div>
               <h3>{car.car_name}</h3>
             </div>
           ))}
