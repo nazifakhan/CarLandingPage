@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./BannerForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function BannerForm() {
   const [bannerImage, setBannerImage] = useState("");
@@ -10,7 +11,7 @@ export default function BannerForm() {
 
   // Fetch banners from backend
   useEffect(() => {
-    axios.get("http://localhost:5000/api/banners")
+    axios.get(`${BASE_URL}/banners`)
       .then(res => setBanners(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -22,13 +23,13 @@ export default function BannerForm() {
       if (editId) {
         // Update existing banner
         const updatedBanner = { banner_image: bannerImage, banner_text: bannerText };
-        const res = await axios.put(`http://localhost:5000/api/banners/${editId}`, updatedBanner);
+        const res = await axios.put(`${BASE_URL}/banners/${editId}`, updatedBanner);
         setBanners(banners.map(b => b._id === editId ? res.data : b));
         setEditId(null);
       } else {
         // Add new banner
         const newBanner = { banner_image: bannerImage, banner_text: bannerText };
-        const res = await axios.post("http://localhost:5000/api/banners", newBanner);
+        const res = await axios.post(`${BASE_URL}/banners`, newBanner);
         setBanners([...banners, res.data]);
       }
       setBannerImage("");
@@ -41,7 +42,7 @@ export default function BannerForm() {
   // Handle delete
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/banners/${id}`);
+      await axios.delete(`${BASE_URL}/banners/${id}`);
       setBanners(banners.filter(b => b._id !== id));
     } catch (err) {
       console.error(err);

@@ -1,12 +1,16 @@
 import axios from "axios";
 
+// Base URL for API — uses env variable on Vercel, falls back to localhost for dev
+export const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 // Create an Axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5000/api", // backend server.js runs on port 5000
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
 });
+
 
 // Example helper functions (optional, you can call api directly in components)
 

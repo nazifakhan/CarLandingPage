@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import "../styles/ReachUs.css";
 import { FaPhoneAlt, FaWhatsapp, FaEnvelope } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { BASE_URL } from "../services/api";
 
 export default function ReachUs() {
   const [contact, setContact] = useState({ phone: "", whatsapp: "" });
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/reachus")
+    fetch(`${BASE_URL}/reachus`)
       .then((res) => res.json())
       .then((data) => setContact(data))
       .catch((err) => console.error("Error fetching contact info:", err));

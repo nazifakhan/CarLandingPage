@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import "./CounterForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function CounterForm() {
   const [counters, setCounters] = useState([]);
 
   useEffect(() => {
     // Fetch existing counters from backend
-    fetch("http://localhost:5000/api/counters")
+    fetch(`${BASE_URL}/counters`)
       .then((res) => res.json())
       .then((data) => setCounters(data))
       .catch((err) => console.error("Error fetching counters:", err));
@@ -23,7 +24,7 @@ export default function CounterForm() {
     if (!counter.name || !counter.value) return;
 
     try {
-      await fetch(`http://localhost:5000/api/counters/${counter.name}`, {
+      await fetch(`${BASE_URL}/counters/${counter.name}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ value: counter.value }),
@@ -47,7 +48,7 @@ export default function CounterForm() {
   const handleDelete = async (index) => {
     const counter = counters[index];
     try {
-      await fetch(`http://localhost:5000/api/counters/${counter.name}`, {
+      await fetch(`${BASE_URL}/counters/${counter.name}`, {
         method: "DELETE",
       });
       const updated = counters.filter((_, i) => i !== index);

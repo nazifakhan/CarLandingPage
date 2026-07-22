@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/CarDetails.css";
+import { BASE_URL } from "../services/api";
 
 export default function CarDetails() {
   const { id } = useParams(); // get car ID from URL
@@ -8,7 +9,7 @@ export default function CarDetails() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/cars/${id}`)
+    fetch(`${BASE_URL}/cars/${id}`)
       .then((res) => res.json())
       .then((data) => setCar(data))
       .catch((err) => console.error("Error fetching car:", err));

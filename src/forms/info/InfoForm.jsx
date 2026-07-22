@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./InfoForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function InfoForm() {
   const [carImage, setCarImage] = useState("");
@@ -11,7 +12,7 @@ export default function InfoForm() {
 
   // Fetch infos from backend
   useEffect(() => {
-    axios.get("http://localhost:5000/api/info")
+    axios.get(`${BASE_URL}/info`)
       .then(res => setInfos(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -22,12 +23,12 @@ export default function InfoForm() {
     try {
       if (editId) {
         const updatedInfo = { car_image: carImage, car_name: carName, description };
-        const res = await axios.put(`http://localhost:5000/api/info/${editId}`, updatedInfo);
+        const res = await axios.put(`${BASE_URL}/info/${editId}`, updatedInfo);
         setInfos(infos.map(i => i._id === editId ? res.data : i));
         setEditId(null);
       } else {
         const newInfo = { car_image: carImage, car_name: carName, description };
-        const res = await axios.post("http://localhost:5000/api/info", newInfo);
+        const res = await axios.post(`${BASE_URL}/info`, newInfo);
         setInfos([...infos, res.data]);
       }
       setCarImage("");
@@ -41,7 +42,7 @@ export default function InfoForm() {
   // Handle delete
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/info/${id}`);
+      await axios.delete(`${BASE_URL}/info/${id}`);
       setInfos(infos.filter(i => i._id !== id));
     } catch (err) {
       console.error(err);

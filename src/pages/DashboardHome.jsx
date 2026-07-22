@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./DashboardHome.css";
+import { BASE_URL } from "../services/api";
 
 export default function DashboardHome() {
   const [totalCars, setTotalCars] = useState(0);
@@ -16,7 +17,7 @@ export default function DashboardHome() {
     }
     // Fetch cars
 
-    axios.get("http://localhost:5000/api/cars")
+    axios.get(`${BASE_URL}/cars`)
       .then(res => {
         setTotalCars(res.data.length);
         setFeaturedCars(res.data.filter(car => car.featured).length);
@@ -24,7 +25,7 @@ export default function DashboardHome() {
       .catch(err => console.error(err));
 
     // Fetch categories
-    axios.get("http://localhost:5000/api/categories")
+    axios.get(`${BASE_URL}/categories`)
       .then(res => setTotalCategories(res.data.length))
       .catch(err => console.error(err));
   }, []);

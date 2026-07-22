@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import "../styles/Heritage.css";
+import { BASE_URL } from "../services/api";
 
 export default function Heritage() {
   const [heritageItems, setHeritageItems] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/info") // adjust if your route is different
+    fetch(`${BASE_URL}/info`)
       .then((res) => res.json())
       .then((data) => setHeritageItems(data))
       .catch((err) => console.error("Error fetching heritage info:", err));

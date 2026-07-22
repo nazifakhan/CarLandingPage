@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./ContactForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -11,7 +12,7 @@ export default function ContactForm() {
 
   // Fetch contacts from backend
   useEffect(() => {
-    axios.get("http://localhost:5000/api/contact")
+    axios.get(`${BASE_URL}/contact`)
       .then(res => setContacts(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -22,12 +23,12 @@ export default function ContactForm() {
     try {
       if (editId) {
         const updatedContact = { name, email, message };
-        const res = await axios.put(`http://localhost:5000/api/contact/${editId}`, updatedContact);
+        const res = await axios.put(`${BASE_URL}/contact/${editId}`, updatedContact);
         setContacts(contacts.map(c => c._id === editId ? res.data : c));
         setEditId(null);
       } else {
         const newContact = { name, email, message };
-        const res = await axios.post("http://localhost:5000/api/contact", newContact);
+        const res = await axios.post(`${BASE_URL}/contact`, newContact);
         setContacts([...contacts, res.data]);
       }
       setName("");
@@ -41,7 +42,7 @@ export default function ContactForm() {
   // Handle delete
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/contact/${id}`);
+      await axios.delete(`${BASE_URL}/contact/${id}`);
       setContacts(contacts.filter(c => c._id !== id));
     } catch (err) {
       console.error(err);

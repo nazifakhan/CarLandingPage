@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./CarForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function CarsForm() {
   const [carName, setCarName] = useState("");
@@ -15,11 +16,11 @@ export default function CarsForm() {
 
   // Fetch categories and cars
   useEffect(() => {
-    axios.get("http://localhost:5000/api/categories")
+    axios.get(`${BASE_URL}/categories`)
       .then(res => setCategories(res.data))
       .catch(err => console.error(err));
 
-    axios.get("http://localhost:5000/api/cars")
+    axios.get(`${BASE_URL}/cars`)
       .then(res => setCars(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -38,11 +39,11 @@ export default function CarsForm() {
       };
 
       if (editId) {
-        const res = await axios.put(`http://localhost:5000/api/cars/${editId}`, carData);
+        const res = await axios.put(`${BASE_URL}/cars/${editId}`, carData);
         setCars(cars.map(c => c._id === editId ? res.data : c));
         setEditId(null);
       } else {
-        const res = await axios.post("http://localhost:5000/api/cars", carData);
+        const res = await axios.post(`${BASE_URL}/cars`, carData);
         setCars([...cars, res.data]);
       }
 
@@ -61,7 +62,7 @@ export default function CarsForm() {
   // Handle delete
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/cars/${id}`);
+      await axios.delete(`${BASE_URL}/cars/${id}`);
       setCars(cars.filter(c => c._id !== id));
     } catch (err) {
       console.error(err);

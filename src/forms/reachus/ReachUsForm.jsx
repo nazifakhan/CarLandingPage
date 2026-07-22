@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./ReachUsForm.css";
+import { BASE_URL } from "../../services/api";
 
 export default function ReachUsForm() {
   const [contact, setContact] = useState({ phone: "", whatsapp: "" });
@@ -7,7 +8,7 @@ export default function ReachUsForm() {
   const [errors, setErrors] = useState({ phone: "", whatsapp: "" });
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/reachus")
+    fetch(`${BASE_URL}/reachus`)
       .then((res) => res.json())
       .then((data) => setContact(data || { phone: "", whatsapp: "" }))
       .catch((err) => console.error("Error fetching contact info:", err));
@@ -42,7 +43,7 @@ export default function ReachUsForm() {
     if (!validate()) return;
 
     try {
-      await fetch("http://localhost:5000/api/reachus", {
+      await fetch(`${BASE_URL}/reachus`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(contact),

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Collection.css";
+import { BASE_URL } from "../services/api";
 
 export default function Collection() {
   const [categories, setCategories] = useState([]);
@@ -9,14 +10,14 @@ export default function Collection() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/categories")
+    fetch(`${BASE_URL}/categories`)
       .then((res) => res.json())
       .then((data) => setCategories(data))
       .catch((err) => console.error("Error fetching categories:", err));
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/cars")
+    fetch(`${BASE_URL}/cars`)
       .then((res) => res.json())
       .then((data) => setCars(data))
       .catch((err) => console.error("Error fetching cars:", err));

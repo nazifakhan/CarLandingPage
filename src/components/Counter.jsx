@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "../styles/Counter.css";
+import { BASE_URL } from "../services/api";
 
 export default function Counter() {
   const [counters, setCounters] = useState([]);
@@ -7,7 +8,7 @@ export default function Counter() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/counters")
+    fetch(`${BASE_URL}/counters`)
       .then((res) => res.json())
       .then((data) => setCounters(data))
       .catch((err) => console.error("Error fetching counters:", err));

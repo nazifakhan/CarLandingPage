@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/FeaturedCars.css";
+import { BASE_URL } from "../services/api";
 
 export default function FeaturedCars() {
   const [cars, setCars] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/cars")
+    fetch(`${BASE_URL}/cars`)
       .then((res) => res.json())
       .then((data) => {
         const featuredCars = data.filter((car) => car.featured === true);

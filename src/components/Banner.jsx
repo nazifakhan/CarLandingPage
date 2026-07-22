@@ -1,5 +1,6 @@
 import '../styles/Banner.css'
 import { useState, useEffect } from 'react';
+import { BASE_URL } from '../services/api';
 
 export default function Banner() {
   const [banners, setBanners] = useState([]);
@@ -7,7 +8,7 @@ export default function Banner() {
 
   // Fetch banners from backend API
   useEffect(() => {
-    fetch('http://localhost:5000/api/banners') // adjust port if needed
+    fetch(`${BASE_URL}/banners`)
       .then((res) => res.json())
       .then((data) => setBanners(data))
       .catch((err) => console.error('Error fetching banners:', err));
