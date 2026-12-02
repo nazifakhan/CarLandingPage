@@ -8,7 +8,7 @@ const api = axios.create({
   },
 });
 
-// Example helper functions (optional, you can call api directly in components)
+
 
 // Categories
 export const getCategories = () => api.get("/categories");
@@ -29,7 +29,7 @@ export const addBanner = (data) => api.post("/banners", data);
 export const updateBanner = (id, data) => api.put(`/banners/${id}`, data);
 export const deleteBanner = (id) => api.delete(`/banners/${id}`);
 
-// Information (independent table)
+// Information 
 export const getInfo = () => api.get("/info");
 export const addInfo = (data) => api.post("/info", data);
 export const updateInfo = (id, data) => api.put(`/info/${id}`, data);

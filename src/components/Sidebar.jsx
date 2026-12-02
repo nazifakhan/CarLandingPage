@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 import {
   FaCar,
   FaList,
@@ -8,13 +9,14 @@ import {
   FaEnvelope,
   FaSignOutAlt,
   FaTachometerAlt,
+  FaBars,
   FaTimes,
   FaSortNumericUp,   // new icon for counters
   FaPhoneAlt,
 } from "react-icons/fa";
 import "./Sidebar.css";
 
-export default function Sidebar() {
+export default function Sidebar({ theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -32,61 +34,65 @@ export default function Sidebar() {
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
+          aria-controls="admin-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
-          {mobileOpen ? <FaTimes /> : " "}
+          {mobileOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
-      <nav className={`sidebar-nav ${mobileOpen ? "open" : ""}`}>
+      <nav id="admin-navigation" className={`sidebar-nav ${mobileOpen ? "open" : ""}`}>
         <ul className="sidebar-links">
           <li>
-            <Link to="/dashboard" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/dashboard" onClick={() => setMobileOpen(false)}>
               <FaTachometerAlt className="icon" /> Dashboard
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/cars" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/admin/cars" onClick={() => setMobileOpen(false)}>
               <FaCar className="icon" /> Cars
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/categories" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/admin/categories" onClick={() => setMobileOpen(false)}>
               <FaList className="icon" /> Categories
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/banners" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/admin/banners" onClick={() => setMobileOpen(false)}>
               <FaImage className="icon" /> Banners
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/info" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/admin/info" onClick={() => setMobileOpen(false)}>
               <FaInfoCircle className="icon" /> Information
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/contact" onClick={() => setMobileOpen(false)}>
+            <NavLink to="/admin/contact" onClick={() => setMobileOpen(false)}>
               <FaEnvelope className="icon" /> Contact Forms
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link to="/admin/counters" onClick={() => setMobileOpen(false)}>
-              <FaSortNumericUp className="icon" /> Counters
-            </Link>
+            <NavLink to="/admin/counters" onClick={() => setMobileOpen(false)}>
+                  <FaSortNumericUp className="icon" /> Counters
+            </NavLink>
           </li>
-                    <li>
-            <Link to="/admin/reachus" onClick={() => setMobileOpen(false)}>
+          <li>
+            <NavLink to="/admin/reachus" onClick={() => setMobileOpen(false)}>
               <FaPhoneAlt className="icon" /> Contact Details
-            </Link>
+            </NavLink>
           </li>
         </ul>
       </nav>
 
-      <div className="logout-section">
-        <button className="logout-btn" onClick={handleLogout}>
-          <FaSignOutAlt className="icon" /> Logout
-        </button>
+      <div className="sidebar-actions">
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} className="sidebar-theme-toggle" />
+        <div className="logout-section">
+          <button className="logout-btn" onClick={handleLogout}>
+            <FaSignOutAlt className="icon" /> Logout
+          </button>
+        </div>
       </div>
     </div>
   );

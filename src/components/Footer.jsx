@@ -1,33 +1,45 @@
 import '../styles/Footer.css'
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-top">
-        <h2 className="footer-logo">AUTO<span className='lux'>LUX</span></h2>
-        <p className="footer-tagline">
-          Curating the world's most extraordinary automotive masterpieces. 
-          Where precision engineering meets uncompromised luxury.
-        </p>
-      </div>
-
-      <div className="footer-links">
-        <div className="footer-section">
-          <h3>EXPLORE</h3>
-          <ul>
-            <li><a href="#collection">The Collection</a></li>
-            <li><a href="#heritage">Our Heritage</a></li>
-            <li><a href="/login">Admin Portal</a></li>
-          </ul>
+      <div className="footer-content">
+        <div className="footer-brand">
+          <h2 className="footer-logo">AUTO<span className='lux'>LUX</span></h2>
+          <p className="footer-tagline">
+            Curating the world's most extraordinary automotive masterpieces.
+            Where precision engineering meets uncompromised luxury.
+          </p>
         </div>
 
-        <div className="footer-section">
-          <h3>CONNECT</h3>
-          <ul>
-            <li>Mon - Fri: 9am - 6pm (EST)</li>
-            <li>1-800-AUTOLUX</li>
-            <li><a href="mailto:concierge@autolux.com">concierge@autolux.com</a></li>
-          </ul>
+        <div className="footer-links">
+          <div className="footer-section">
+            <h3>DISCOVER</h3>
+            <ul>
+              <li><Link to="/collection">The Collection</Link></li>
+              <li><Link to="/heritage">Our Heritage</Link></li>
+              <li><Link to="/contactus">Contact our concierge</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-section">
+            <h3>THE AUTOLUX EXPERIENCE</h3>
+            <ul>
+              <li>Personalized vehicle consultations</li>
+              <li>Private viewings by appointment</li>
+              <li>Mon - Fri: 9am - 6pm (EST)</li>
+            </ul>
+          </div>
+
+          <div className="footer-section">
+            <h3>CONCIERGE</h3>
+            <ul>
+              <li>1-800-AUTOLUX</li>
+              <li><a href="mailto:concierge@autolux.com">concierge@autolux.com</a></li>
+              <li><Link to="/contactus">Send us an enquiry</Link></li>
+            </ul>
+          </div>
         </div>
       </div>
 

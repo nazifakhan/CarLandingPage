@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaEnvelope, FaUser, FaCommentDots, FaPaperPlane, FaShieldAlt } from "react-icons/fa";
 import "../styles/Contact.css";
 
 export default function Contact() {
@@ -34,33 +35,64 @@ export default function Contact() {
 
   return (
     <div className="contact-section">
-      <h2 className="contact-title">Get in Touch</h2>
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Your Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Your Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="message"
-          placeholder="Your Message"
-          rows="5"
-          value={formData.message}
-          onChange={handleChange}
-          required
-        ></textarea>
-        <button type="submit" className="submit-btn">Submit</button>
+      <div className="contact-intro">
+        <span className="contact-eyebrow">AUTOLUX CONCIERGE</span>
+        <h2 className="contact-title">Get in <span>Touch</span></h2>
+        <p>We'd love to hear from you. Reach out for a personal consultation, a viewing, or any questions.</p>
+      </div>
+      <form className="public-contact-form" onSubmit={handleSubmit}>
+        <div className="contact-form-heading">
+          <span className="contact-form-icon"><FaEnvelope aria-hidden="true" /></span>
+          <span>Send us a message</span>
+        </div>
+        <label className="contact-field">
+          <span>Your name</span>
+          <span className="contact-input-wrap">
+            <FaUser aria-hidden="true" />
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              autoComplete="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </span>
+        </label>
+        <label className="contact-field">
+          <span>Email address</span>
+          <span className="contact-input-wrap">
+            <FaEnvelope aria-hidden="true" />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </span>
+        </label>
+        <label className="contact-field">
+          <span>Your message</span>
+          <span className="contact-input-wrap contact-message-wrap">
+            <FaCommentDots aria-hidden="true" />
+            <textarea
+              name="message"
+              placeholder="Tell us how we can help..."
+              rows="5"
+              value={formData.message}
+              onChange={handleChange}
+              required
+            />
+          </span>
+        </label>
+        <button type="submit" className="submit-btn">
+          <FaPaperPlane aria-hidden="true" /> Send enquiry
+        </button>
+        <p className="contact-privacy"><FaShieldAlt aria-hidden="true" /> Your information is private and secure.</p>
       </form>
     </div>
   );

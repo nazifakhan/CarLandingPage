@@ -1,4 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import DashboardHome from "./pages/DashboardHome";
 import CategoryForm from "./forms/categoryform/CategoryForm";
 import Sidebar from "./components/Sidebar";
@@ -25,6 +26,18 @@ import ReachUs from "./components/ReachUs";
 
 function App() {
   const location = useLocation();
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("autolux-theme") || "dark"
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("autolux-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+  };
 
   // Check if current route is admin-related
   const isAdminRoute =
@@ -33,11 +46,13 @@ function App() {
     location.pathname === "/dashboard";
 
   return (
-    <div>
+    <div className="app-shell" data-theme={theme}>
     {isAdminRoute ? (
   <>
     {/* Admin Sidebar (hide only on login) */}
-    {location.pathname !== "/login" && <Sidebar />}
+    {location.pathname !== "/login" && (
+      <Sidebar theme={theme} onToggleTheme={toggleTheme} />
+    )}
 
     <Routes>
       <Route path="/login" element={<AdminLogin />} />
@@ -113,7 +128,7 @@ function App() {
 ) : (
         <>
           {/* Frontend site */}
-          <Navbar />
+          <Navbar theme={theme} onToggleTheme={toggleTheme} />
           <Routes>
             <Route path="/" element={
               <>

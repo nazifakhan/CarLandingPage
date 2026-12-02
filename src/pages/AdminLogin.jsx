@@ -11,25 +11,16 @@ export default function AdminLogin() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
-
-   
     const ADMIN_USER = import.meta.env.VITE_ADMIN_USER;
     const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASS;
-
-
     if (username === ADMIN_USER && password === ADMIN_PASS) {
-  // Save login state
   localStorage.setItem("isAdminLoggedIn", "true");
-  // Save username
   localStorage.setItem("adminUsername", username);
-  // Redirect to dashboard
   navigate("/dashboard");
-
     } else {
       setError("Invalid username or password");
     }
   };
-
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>

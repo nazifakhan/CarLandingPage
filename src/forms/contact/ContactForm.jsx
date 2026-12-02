@@ -37,7 +37,7 @@ export default function ContactForm() {
       console.error(err);
     }
   };
-
+  console.log(handleSubmit)
   // Handle delete
   const handleDelete = async (id) => {
     try {

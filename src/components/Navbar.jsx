@@ -2,8 +2,9 @@ import '../styles/Navbar.css'
 import { FaSearch, FaBars, FaTimes } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -11,7 +12,6 @@ export default function Navbar() {
 
   useEffect(() => {
     if (query.trim() === "") {
-      setResults([]);
       return;
     }
 
@@ -60,16 +60,24 @@ const fetchResults = async () => {
       </div>
 
       {/* Hamburger Icon */}
-      <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+      <button
+        className="hamburger"
+        type="button"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+      >
         {menuOpen ? <FaTimes /> : <FaBars />}
-      </div>
+      </button>
 
-      <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+      <ul id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
         <li><Link to="/collection">Collection</Link></li>
         <li><Link to="/heritage">Heritage</Link></li>
         <li><Link to="/contactus">Contact Us</Link></li>
-        <li><Link to="/login">Admin</Link></li>
       </ul>
+
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} className="navbar-theme-toggle" />
 
       {/* Search */}
       <div className="search-container">
@@ -84,7 +92,7 @@ const fetchResults = async () => {
         </button>
 
         {/* Dropdown results */}
-        {results.length > 0 && (
+        {query.trim() !== "" && results.length > 0 && (
           <ul className="search-dropdown">
             {results.map((car) => (
               <li key={car._id} onClick={() => handleSelect(car._id)}>
